@@ -8,6 +8,26 @@ export const contact = {
   addressLine2: 'Vancouver, BC',
   hoursDays: 'Monday to Friday',
   hoursTime: '8:30am to 5:30pm',
+  // "Get directions" link (opens our Google Maps listing).
+  mapLink: 'https://www.google.com/maps?cid=5519374027441886632',
+};
+
+// ✏️ Social profiles shown in the footer. Paste the full address between the quotes.
+// Any line left empty ('') is simply not shown.
+export const socials = [
+  { label: 'Instagram', href: 'https://www.instagram.com/backpackdigitalmedia/' },
+  { label: 'Facebook', href: '' },
+  { label: 'LinkedIn', href: '' },
+  { label: 'YouTube', href: '' },
+];
+
+// ✏️ Tracking. Paste the IDs between the quotes and the code goes on every page.
+// Left empty (''), nothing is added to the site.
+//   metaPixelId: the number from Meta Events Manager, e.g. '123456789012345'
+//   googleTagId: from Google Ads or Analytics, e.g. 'AW-123456789' or 'G-ABC123XYZ'
+export const tracking = {
+  metaPixelId: '',
+  googleTagId: '',
 };
 
 // Where the contact form sends its data.

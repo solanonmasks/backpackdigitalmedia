@@ -87,7 +87,9 @@ main { flex: 1; }
 .nav-links { display: flex; gap: 32px; margin-left: auto; }
 .nav-link { font-size: 20px; font-weight: 400; color: var(--ink); padding: 8px 0; white-space: nowrap; }
 .nav-link:hover, .nav-link[aria-current="page"] { color: var(--blue); }
-.nav-cta { margin-left: auto; display: flex; }
+.nav-phone { margin-left: auto; font-size: 20px; font-weight: 500; color: var(--ink); white-space: nowrap; padding: 8px 0; }
+.nav-phone:hover { color: var(--blue); }
+.nav-cta { display: flex; }
 .nav-cta .btn { font-size: clamp(20px, 2vw, 28px); }
 .nav-toggle { display: none; background: none; border: none; width: 44px; height: 44px; position: relative; cursor: pointer; padding: 0; }
 .nav-toggle span { position: absolute; left: 7px; width: 30px; height: 2px; background: #000; transition: all .3s ease-in-out; }
@@ -102,8 +104,22 @@ main { flex: 1; }
 
 @media (max-width: 1199.98px) {
   .nav-bar .nav-links, .nav-bar .nav-cta { display: none; }
-  .nav-toggle { display: block; }
+  .nav-toggle { display: block; flex-shrink: 0; }
   .nav.menu-open .nav-menu { display: flex; }
+}
+/* Laptop widths: tighten the bar so the phone number fits (the logo already links home). */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .nav-bar { gap: 18px; }
+  .nav-bar .nav-links { gap: 22px; }
+  .nav-bar .nav-links a[href="/"] { display: none; }
+  .nav-phone { font-size: 18px; }
+  .nav-cta .btn { font-size: 20px; }
+}
+/* Phones: keep logo, number and menu button on one line. */
+@media (max-width: 479.98px) {
+  .nav-bar { gap: 10px; }
+  .nav-logo img { height: 34px; }
+  .nav-phone { font-size: 15px; }
 }
 
 /* ---------------- Footer ---------------- */
@@ -113,6 +129,8 @@ main { flex: 1; }
 .footer-details { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 300; color: #fff; line-height: 1.4; }
 .footer a { color: #fff; }
 .footer a:hover { color: var(--lime); }
+.footer-social { margin-top: 16px; display: flex; gap: 18px; font-size: 15px; }
+.footer-social a { color: #fff; text-decoration: underline; }
 .footer-links { display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
 .footer-bottom { text-align: center; padding-top: 30px; margin-top: 24px; border-top: 1px solid #dee2e6; }
 .footer-bottom p { font-size: 14px; color: #fff; }

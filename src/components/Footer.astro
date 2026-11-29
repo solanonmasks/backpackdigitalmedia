@@ -1,5 +1,6 @@
 ---
-import { contact, footerLinks } from '../data/site.js';
+import { contact, footerLinks, socials } from '../data/site.js';
+const shownSocials = socials.filter((s) => s.href);
 ---
 <footer class="footer">
   <div class="container">
@@ -12,7 +13,13 @@ import { contact, footerLinks } from '../data/site.js';
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a href={contact.phoneLink}>{contact.phone}</a>
           <p>{contact.hoursDays}, {contact.hoursTime}</p>
+          <a href={contact.mapLink} target="_blank" rel="noopener">Get directions</a>
         </div>
+        {shownSocials.length > 0 && (
+          <div class="footer-social">
+            {shownSocials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+          </div>
+        )}
       </div>
       <div style="display:flex;gap:48px;">
         <div class="footer-links">
