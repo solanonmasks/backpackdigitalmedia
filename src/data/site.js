@@ -16,9 +16,19 @@ export const contact = {
 // Any line left empty ('') is simply not shown.
 export const socials = [
   { label: 'Instagram', href: 'https://www.instagram.com/backpackdigitalmedia/' },
-  { label: 'Facebook', href: '' },
-  { label: 'LinkedIn', href: '' },
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61585973317451' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/backpack-digital-media/' },
   { label: 'YouTube', href: '' },
+];
+
+// ✏️ Client reviews shown on the homepage. Copy each one word for word.
+// To add another, copy a line, paste it below and change the text and name.
+export const reviews = [
+  {
+    text: 'I recently hired Backpack to help with some content creation services and video editing for my business and was very happy with the quality of their services. They are great at what they do! I highly recommend - 5 Stars.',
+    name: 'Alex Maldeis',
+    source: 'Google review',
+  },
 ];
 
 // ✏️ Tracking. Paste the IDs between the quotes and the code goes on every page.
