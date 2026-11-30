@@ -1,0 +1,31 @@
+---
+// Shown when someone follows a link to a page that doesn't exist.
+// The host serves this file automatically for any missing address.
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site.js';
+
+// ✏️ Where to send people instead.
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/digital-marketing/', label: 'Our services' },
+  { href: '/case-studies/', label: 'Case studies' },
+  { href: '/contact/', label: 'Contact us' },
+];
+---
+<Base title="Page Not Found" description="This page doesn’t exist. Head back to the Backpack Digital Media home page, our services or our case studies.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section style="padding:100px 0 120px;">
+    <div class="container stack" style="gap:20px;align-items:flex-start;">
+      <h1 class="h1" style="max-width:900px;text-wrap:balance;">That page isn’t here.</h1>
+      <p class="lead" style="max-width:760px;">The link may be old, or the address may have a typo. Here’s where most people are headed.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;">
+        {links.map((l) => (
+          <a href={l.href} class="pill btn-blue">{l.label}</a>
+        ))}
+      </div>
+      <p style="font-size:20px;font-weight:300;line-height:1.5;margin-top:20px;">
+        Or call us at <a href={contact.phoneLink}>{contact.phone}</a>.
+      </p>
+    </div>
+  </section>
+</Base>
