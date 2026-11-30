@@ -4,6 +4,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { tracking } from '../data/site.js';
 
 const {
   title,
@@ -30,6 +31,25 @@ const fullTitle = title
     <link rel="preload" href="/assets/font/HelveticaNeueMedium.otf" as="font" type="font/otf" crossorigin />
     <!-- Extra <head> tags from a single page (anything with slot="head") -->
     <slot name="head" />
+    <!-- Tracking: only added when an ID is set in src/data/site.js -->
+    {tracking.googleTagId && (
+      <Fragment>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${tracking.googleTagId}`}></script>
+        <script is:inline define:vars={{ id: tracking.googleTagId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', id);
+        </script>
+      </Fragment>
+    )}
+    {tracking.metaPixelId && (
+      <script is:inline define:vars={{ id: tracking.metaPixelId }}>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', id);
+        fbq('track', 'PageView');
+      </script>
+    )}
   </head>
   <body>
     <div class="page">

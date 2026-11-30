@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaPanel from '../components/CtaPanel.astro';
+import { reviews, contact } from '../data/site.js';
 
 // ✏️ Client logos: file number in public/assets/img/home/clients/ and the
 // client's name (used as the image's alt text for screen readers and Google).
@@ -125,6 +126,24 @@ const steps = [
       </div>
     </div>
   </section>
+
+  <!-- Client reviews (edit them in src/data/site.js) -->
+  {reviews.length > 0 && (
+    <section data-reveal style="margin-top:100px;">
+      <div class="container review-list">
+        {reviews.map((r) => (
+          <figure class="review">
+            <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“{r.text}”</blockquote>
+            <figcaption>
+              <strong>{r.name}</strong>
+              <a href={contact.mapLink} target="_blank" rel="noopener">{r.source}</a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
 
   <!-- How we work -->
   <section data-reveal class="bg-dark" style="margin-top:100px;padding:90px 0;">
