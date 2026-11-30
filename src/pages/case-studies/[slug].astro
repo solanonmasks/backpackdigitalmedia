@@ -156,20 +156,19 @@ const seoDescription = cs.seoDescription || cs.summary[0];
 
       {csKey === 'cs-reno' && (
         <>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;">
+          {/* Two ads, each labelled above the artwork so the label never covers the ad. */}
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),440px));gap:24px;">
             {[
-              { f: 'a', alt: 'Creative A: The pink tub is gone', tag: 'A' },
-              { f: 'b', alt: 'Creative B: Same bathroom', tag: 'B' },
-              { f: 'c', alt: 'Variant: The pink tub is gone' },
-              { f: 'd', alt: 'Variant: Same bathroom' },
+              { f: 'a', alt: 'Ad A: The pink tub is gone', tag: 'Ad A' },
+              { f: 'b', alt: 'Ad B: Same bathroom. Same window. Nothing else.', tag: 'Ad B' },
             ].map((x) => (
-              <div data-reveal style="position:relative;">
+              <div data-reveal class="stack" style="gap:12px;align-items:flex-start;">
+                <span style="background:var(--ink);color:var(--lime);font-size:18px;font-weight:700;padding:6px 14px;border-radius:10px;">{x.tag}</span>
                 <img src={`${img}/reno/${x.f}.png`} alt={x.alt} class="shadow-img" loading="lazy" />
-                {x.tag && <span style="position:absolute;top:16px;left:16px;background:var(--ink);color:var(--lime);font-size:22px;font-weight:700;padding:6px 16px;border-radius:10px;">{x.tag}</span>}
               </div>
             ))}
           </div>
-          <p class="caption">A vs B test: two headlines over the same before-and-after, followed by their variants. The two cheapest-lead winners got the budget.</p>
+          <p class="caption">A vs B test: two headlines over the same before-and-after photo.</p>
         </>
       )}
 
