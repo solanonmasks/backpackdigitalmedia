@@ -13,6 +13,11 @@ const {
 const fullTitle = title
   ? `${title} | Backpack Digital Media`
   : 'Backpack Digital Media | Vancouver Digital Marketing Agency';
+
+// Link previews: what shows when a page is shared by text, LinkedIn, Facebook and so on.
+// ✏️ To change the picture, replace public/og-image.jpg (1200 x 630).
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL('/og-image.jpg', Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -21,6 +26,18 @@ const fullTitle = title
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <!-- Link preview (Open Graph, used by Facebook, LinkedIn, iMessage, WhatsApp and X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Backpack Digital Media" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Backpack Digital Media: marketing that moves you forward" />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Favicon (files live in public/) -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
