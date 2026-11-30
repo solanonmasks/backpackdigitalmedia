@@ -89,7 +89,6 @@ main { flex: 1; }
 .nav-link:hover, .nav-link[aria-current="page"] { color: var(--blue); }
 .nav-phone { margin-left: auto; font-size: 20px; font-weight: 500; color: var(--ink); white-space: nowrap; padding: 8px 0; }
 .nav-phone:hover { color: var(--blue); }
-.nav-phone-icon { display: none; }
 .nav-cta { display: flex; }
 .nav-cta .btn { font-size: clamp(20px, 2vw, 28px); }
 .nav-toggle { display: none; background: none; border: none; width: 44px; height: 44px; position: relative; cursor: pointer; padding: 0; }
@@ -108,23 +107,17 @@ main { flex: 1; }
   .nav-toggle { display: block; flex-shrink: 0; }
   .nav.menu-open .nav-menu { display: flex; }
 }
-/* Desktop: the phone number pairs with the Contact button, not the menu.
-   The logo already links home, so the Home link is hidden here. */
+/* Desktop: one clear action in the header (the Contact button).
+   The phone number stays in the header on phones and tablets, and in the footer
+   and on the Contact page everywhere. The logo already links home, so the Home
+   link is hidden here. */
 @media (min-width: 1200px) {
-  .nav-bar { gap: 20px; }
-  .nav-bar .nav-links { gap: 30px; }
+  .nav-bar { gap: 34px; }
+  .nav-bar .nav-links { gap: 34px; }
   .nav-bar .nav-links a[href="/"] { display: none; }
-  .nav-phone { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; }
-  .nav-phone-icon { display: block; width: 16px; height: 16px; flex-shrink: 0; }
-  .nav-cta .btn { font-size: 20px; padding: 8px 18px; }
-}
-/* Smaller laptops: tighten so everything stays on one line. */
-@media (min-width: 1200px) and (max-width: 1339.98px) {
-  .nav-bar { gap: 16px; }
-  .nav-bar .nav-links { gap: 20px; }
-  .nav-link { font-size: 18px; }
-  .nav-phone { font-size: 16px; }
-  .nav-cta .btn { font-size: 18px; }
+  .nav-link { font-size: 17px; }
+  .nav-phone { display: none; }
+  .nav-cta .btn { font-size: 17px; padding: 9px 20px; }
 }
 /* Phones: keep logo, number and menu button on one line. */
 @media (max-width: 479.98px) {
