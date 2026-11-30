@@ -10,6 +10,7 @@
 
 :root {
   --blue: #5D84ED;
+  --blue-deep: #4A70DC; /* footer only: dark enough for small white text to read clearly */
   --lime: #CEED5D;
   --ink: #282828;
   --light: #F0F0F0;
@@ -135,10 +136,10 @@ main { flex: 1; }
 .review figcaption strong { font-weight: 500; }
 
 /* ---------------- Footer ---------------- */
-.footer { background: var(--blue); padding: 100px 0 30px; }
+.footer { background: var(--blue-deep); padding: 100px 0 30px; }
 .footer-top { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
-.footer-blurb { margin-top: 20px; font-size: 10px; font-weight: 300; color: #fff; line-height: 1.5; }
-.footer-details { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 300; color: #fff; line-height: 1.4; }
+.footer-blurb { margin-top: 20px; font-size: 15px; font-weight: 400; color: #fff; line-height: 1.5; }
+.footer-details { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 400; color: #fff; line-height: 1.4; }
 .footer a { color: #fff; }
 .footer a:hover { color: var(--lime); }
 .footer-social { margin-top: 16px; display: flex; gap: 18px; font-size: 15px; }
@@ -202,7 +203,7 @@ main { flex: 1; }
 .dm-icon .hover { opacity: 0; transition: opacity .3s; }
 .dm-card:hover .dm-icon .hover { opacity: 1; }
 .dm-card h3 { margin-top: 24px; font-size: 28px; font-weight: 500; color: #000; }
-.dm-card p { font-size: 20px; font-weight: 300; color: #9F9F9F; flex: 1; }
+.dm-card p { font-size: 20px; font-weight: 300; color: #5F5F5F; flex: 1; }
 .dm-card .more { font-size: 20px; color: var(--ink); text-decoration: underline; display: flex; align-items: center; gap: 5px; }
 
 /* Recruitment: approach rings spin on hover, icon stays upright */
