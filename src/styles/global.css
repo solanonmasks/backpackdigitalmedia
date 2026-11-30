@@ -107,13 +107,17 @@ main { flex: 1; }
   .nav-toggle { display: block; flex-shrink: 0; }
   .nav.menu-open .nav-menu { display: flex; }
 }
-/* Laptop widths: tighten the bar so the phone number fits (the logo already links home). */
-@media (min-width: 1200px) and (max-width: 1439.98px) {
-  .nav-bar { gap: 18px; }
-  .nav-bar .nav-links { gap: 22px; }
+/* Desktop: one clear action in the header (the Contact button).
+   The phone number stays in the header on phones and tablets, and in the footer
+   and on the Contact page everywhere. The logo already links home, so the Home
+   link is hidden here. */
+@media (min-width: 1200px) {
+  .nav-bar { gap: 34px; }
+  .nav-bar .nav-links { gap: 34px; }
   .nav-bar .nav-links a[href="/"] { display: none; }
-  .nav-phone { font-size: 18px; }
-  .nav-cta .btn { font-size: 20px; }
+  .nav-link { font-size: 17px; }
+  .nav-phone { display: none; }
+  .nav-cta .btn { font-size: 17px; padding: 9px 20px; }
 }
 /* Phones: keep logo, number and menu button on one line. */
 @media (max-width: 479.98px) {
